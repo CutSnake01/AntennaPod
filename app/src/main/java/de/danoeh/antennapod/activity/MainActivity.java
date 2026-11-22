@@ -20,6 +20,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StyleRes;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -542,7 +543,7 @@ public class MainActivity extends CastEnabledActivity implements NavigationToolb
 
         @StyleRes int requiredTheme = ThemeSwitcher.getNoTitleTheme(this);
         if (requiredTheme != lastTheme) {
-            restartActivity();
+            ActivityCompat.recreate(this);
         }
     }
 
@@ -587,9 +588,10 @@ public class MainActivity extends CastEnabledActivity implements NavigationToolb
         handleNavIntent();
 
         boolean hasBottomNavigation = bottomNavigation != null;
-        if (lastTheme != ThemeSwitcher.getNoTitleTheme(this)
-                || hasBottomNavigation != UserPreferences.isBottomNavigationEnabled()) {
+        if (hasBottomNavigation != UserPreferences.isBottomNavigationEnabled()) {
             restartActivity();
+        } else if (lastTheme != ThemeSwitcher.getNoTitleTheme(this)) {
+            ActivityCompat.recreate(this);
         }
         if (UserPreferences.getHiddenDrawerItems().contains(NavDrawerFragment.getLastNavFragment(this))) {
             loadFragment(UserPreferences.getDefaultPage(), null);
